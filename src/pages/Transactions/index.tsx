@@ -21,8 +21,27 @@ export function Transactions() {
         async function loadTransactions() {
             const response = await fetch("http://localhost:3333/transactions");
             const data = await response.json();
+
+            const formattedTransactions: Transaction[] = [];
+
+            data.forEach((transaction) => {
+                console.log(transaction);
+
+                formattedTransactions.push(
+                    {
+                        id: transaction.id,
+                        description: transaction.description,
+                        type: (transaction.type === "credit") ? "income" : "outcome",
+                        price: transaction.value,
+                        createdAt: transaction.date,
+                        category: transaction.category
+                    }
+                )
+
+            });
+
             console.log(data);
-            setTransactions(data);
+            setTransactions(formattedTransactions);
         }
 
         loadTransactions();
