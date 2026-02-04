@@ -1,30 +1,11 @@
 import { ArrowCircleDown, ArrowCircleUp, CurrencyDollar } from "phosphor-react";
 import { SummaryCard, SummaryContainer } from "./style";
-import { useContext } from "react";
-import { TransactionsContext, type Transaction } from "../../contexts/TransactionsContext";
 import { priceFormatter } from "../../utils/formatter";
+import { useSummary } from "../../hooks/useSummary";
 
 export function Summary() {
 
-    const { transactions } = useContext(TransactionsContext)
-
-    const summary = transactions.reduce((acc, item: Transaction) => {
-        if (item.type === 'income') {
-            acc.income += item.price;
-            acc.total += item.price
-        }
-        if (item.type === 'outcome') {
-            acc.outcome += item.price;
-            acc.total -= item.price
-        }
-
-        return acc;
-
-    }, {
-        outcome: 0,
-        income: 0,
-        total: 0
-    });
+    const summary = useSummary();
 
     return (
         <SummaryContainer>
