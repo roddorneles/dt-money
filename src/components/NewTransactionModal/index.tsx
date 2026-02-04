@@ -4,22 +4,28 @@ import { ArrowCircleDown, ArrowCircleUp, X } from "phosphor-react";
 import { Controller, useForm } from "react-hook-form";
 import * as zod from 'zod';
 import { zodResolver } from "@hookform/resolvers/zod";
+import { api } from "../../lib/axios";
+import { useContext } from "react";
+import { TransactionsContext } from "../../contexts/TransactionsContext";
 
 const newTransactionFormSchema = zod.object({
     description: zod.string(),
     price: zod.number(),
     category: zod.string(),
-    type: zod.enum(['income', 'outcome']).optional(),
+    type: zod.enum(['income', 'outcome']),
 })
 
 type NewTransactionFormInputs = zod.infer<typeof newTransactionFormSchema>;
 
 export function NewTransactionModal() {
 
+    const { createTransaction } = useContext(TransactionsContext);
+
     const {
         control,
         register,
-        handleSubmit
+        handleSubmit,
+        reset
     } = useForm<NewTransactionFormInputs>({
         resolver: zodResolver(newTransactionFormSchema),
         defaultValues: {
@@ -27,8 +33,18 @@ export function NewTransactionModal() {
         }
     });
 
-    function handleCreateNewTransaction(data: NewTransactionFormInputs) {
-        console.log(data);
+    async function handleCreateNewTransaction(data: NewTransactionFormInputs) {
+
+        const { description, category, price, type } = data
+
+        createTransaction({
+            description,
+            price,
+            category,
+            type,
+        })
+
+        reset();
     }
 
     return (

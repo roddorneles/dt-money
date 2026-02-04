@@ -1,28 +1,44 @@
 {
-    "transactions": [
-        {
-            "id": 1,
-            "description": "Desenvolvimento de site",
-            "type": "income",
-            "category": "Venda",
-            "price": 14000,
-            "createdAt": "2025-08-12T16:05:52.724Z"
-        },
-        {
-            "id": 2,
-            "description": "Hambúrguer",
-            "type": "outcome",
-            "category": "Alimentação",
-            "price": 250,
-            "createdAt": "2025-08-12T16:00:52.724Z"
-        },
-        {
-            "id": 3,
-            "description": "Venda de carta",
-            "type": "income",
-            "category": "Venda",
-            "price": 50,
-            "createdAt": "2025-08-12T16:00:52.724Z"
-        }
-    ]
+  "transactions": [
+    {
+      "id": 1,
+      "description": "Desenvolvimento de site",
+      "type": "income",
+      "category": "Venda",
+      "price": 14000,
+      "createdAt": "2025-08-12T16:05:52.724Z"
+    },
+    {
+      "id": 2,
+      "description": "Hambúrguer",
+      "type": "outcome",
+      "category": "Alimentação",
+      "price": 250,
+      "createdAt": "2025-08-12T16:00:52.724Z"
+    },
+    {
+      "id": 3,
+      "description": "Venda de carta",
+      "type": "income",
+      "category": "Venda",
+      "price": 50,
+      "createdAt": "2025-08-12T16:00:52.724Z"
+    },
+    {
+      "description": "Desenvolvimento de app",
+      "category": "Venda",
+      "price": 1000,
+      "type": "income",
+      "createdAt": "2026-02-04T07:38:50.566Z",
+      "id": 4
+    },
+    {
+      "description": "Iogurte de banana",
+      "category": "Alimentação",
+      "price": 4,
+      "type": "outcome",
+      "createdAt": "2026-02-04T07:52:50.438Z",
+      "id": 5
+    }
+  ]
 }
