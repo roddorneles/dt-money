@@ -16,23 +16,12 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
         setTransactions(data);
     }
 
-    const totalCost = transactions.reduce((acc: number, item: Transaction) => {
-
-        if (item.type === 'income') {
-            return acc + item.price;
-        }
-        else {
-            return acc - item.price;
-        }
-
-    }, 0);
-
     useEffect(() => {
         loadTransactions();
     }, []);
 
     return (
-        <TransactionsContext.Provider value={{ transactions, totalCost }}>
+        <TransactionsContext.Provider value={{ transactions }}>
             {children}
         </TransactionsContext.Provider>
     );
