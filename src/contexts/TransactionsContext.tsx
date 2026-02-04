@@ -11,6 +11,7 @@ export interface Transaction {
 
 export interface TransactionsContextType {
     transactions: Transaction[];
+    fetchTransactions: (query ?: string) => Promise<void>;
 }
 
 export const TransactionsContext = createContext({} as TransactionsContextType);
