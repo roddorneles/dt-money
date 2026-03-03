@@ -1,69 +1,91 @@
-# React + TypeScript + Vite
+# DT Money
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This repository contains a React application built during the **HTTP e Performance** module of the Rocketseat ReactJS course. The project is called **DT Money** and serves as a learning exercise to practice:
 
-Currently, two official plugins are available:
+- React hooks and context API
+- Typescript with React
+- Component styling with `styled-components`
+- Handling HTTP requests with Axios
+- Performance improvements and state management
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+The app simulates a simple financial dashboard where users can add transactions (income or expense) and see a summary of their balance.
 
-## Expanding the ESLint configuration
+## Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- List transactions fetched from a mock server
+- Add new transaction via modal form
+- Search and filter transactions
+- Display a summary of deposits, withdrawals and total balance
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Getting Started
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+### Prerequisites
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Node.js (>= 14.x)
+- npm (>= 6.x)
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   ```
+2. Change into the project directory:
+   ```bash
+   cd dt-money
+   ```
+3. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+### Running the Project
+
+The project consists of two parts: a development server (mock API) and the React frontend.
+
+1. Start the mock API server:
+   ```bash
+   npm run dev:server
+   ```
+   This command runs `json-server` using the `server.json` file and will make the API available at `http://localhost:3000`.
+
+2. In a separate terminal, start the React development server:
+   ```bash
+   npm run dev
+   ```
+   This will start Vite and open the application at `http://localhost:5173` (or another available port).
+
+3. Open the browser and navigate to `http://localhost:5173` to use the app.
+
+## Scripts
+
+- `npm run dev:server` – Launches the JSON server mock API
+- `npm run dev` – Starts the React development server via Vite
+- `npm run build` – Builds the production bundle
+- `npm run preview` – Serves the production build locally
+
+## Project Structure
+
+```
+src/
+  ├─ components/           # reusable UI components
+  ├─ contexts/             # React context and provider for transactions
+  ├─ hooks/                # custom hooks (e.g. useSummary)
+  ├─ pages/                # page components (Transactions)
+  ├─ utils/                # helper functions (formatter)
+  ├─ styles/               # global and theme styles
+  └─ lib/                  # axios instance
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Learning Goals
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+This project is intended as a playground to:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Understand how to communicate with HTTP APIs in React
+- Practice Typescript typing with components and context
+- Organize state using context and custom hooks
+- Improve performance by memoization and proper rendering techniques
+
+---
+
+*Created as part of Rocketseat's ReactJS training.*
