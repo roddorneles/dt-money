@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, useCallback } from "react";
 import { TransactionsContext, type CreateTransactionInput, type Transaction } from "./TransactionsContext";
 import { api } from "../lib/axios";
 
@@ -6,12 +6,10 @@ interface TransactionsProviderProps {
     children: ReactNode;
 }
 
-
-
 export function TransactionsProvider({ children }: TransactionsProviderProps) {
     const [transactions, setTransactions] = useState<Transaction[]>([]);
 
-    async function createTransaction(data: CreateTransactionInput) {
+    const createTransaction = useCallback(async (data: CreateTransactionInput) => {
 
         const { description, category, price, type } = data
 
@@ -23,10 +21,10 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
             createdAt: new Date()
         })
 
-        setTransactions( (oldTransactions) => [response.data, ...oldTransactions])
-    }
+        setTransactions((oldTransactions) => [response.data, ...oldTransactions])
+    }, []);
 
-    async function fetchTransactions(query?: string) {
+    const fetchTransactions = useCallback(async (query?: string) => {
 
         const response = await api.get('/transactions', {
             params: {
@@ -37,7 +35,7 @@ export function TransactionsProvider({ children }: TransactionsProviderProps) {
         });
 
         setTransactions(response.data);
-    }
+    }, []);
 
     useEffect(() => {
         fetchTransactions();
